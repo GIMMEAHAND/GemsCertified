@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GEMS Certified™ — Graded Excellence in Modern Standards</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --teal: #59c5c5;
+      --teal-light: #7dd4d4;
+      --teal-dim: rgba(89,197,197,0.15);
+      --teal-border: rgba(89,197,197,0.3);
+      --black: #080808;
+      --off-black: #111111;
+      --card-bg: #141414;
+      --white: #f8f8f8;
+      --gray: #999;
+      --light-gray: #e8e8e8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 2.5rem;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--teal-border);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      color: var(--white);
+    }
+
+    .nav-logo span { color: var(--teal); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--teal); }
+
+    .nav-cta {
+      background: var(--teal);
+      color: var(--black) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 2px;
+      font-weight: 600 !important;
+      transition: background 0.2s !important;
+    }
+
+    .nav-cta:hover { background: var(--teal-light) !important; color: var(--black) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 60%, rgba(89,197,197,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 30% at 20% 20%, rgba(89,197,197,0.04) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(89,197,197,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(89,197,197,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s forwards;
+    }
+
+    .hero-diamond {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.3s forwards;
+      filter: drop-shadow(0 0 20px rgba(89,197,197,0.4));
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.4s forwards;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .hero-acronym {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(0.65rem, 1.2vw, 0.8rem);
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s forwards;
+    }
+
+    .hero-acronym span { color: var(--teal); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 300;
+      color: var(--light-gray);
+      max-width: 560px;
+      line-height: 1.7;
+      margin-bottom: 3rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.6s forwards;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.7s forwards;
+    }
+
+    .btn-primary {
+      background: var(--teal);
+      color: var(--black);
+      padding: 0.9rem 2.2rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 2px solid var(--teal);
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--teal);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 0.9rem 2.2rem;
+      border-radius: 2px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,0.2);
+      transition: all 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 1.2s forwards;
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 50px;
+      background: linear-gradient(to bottom, var(--teal), transparent);
+      animation: scrollPulse 2s infinite;
+    }
+
+    .scroll-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gray);
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-wrap {
+      border-top: 1px solid var(--teal-border);
+      border-bottom: 1px solid var(--teal-border);
+      background: var(--teal-dim);
+      overflow: hidden;
+      padding: 0.9rem 0;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marquee 30s linear infinite;
+    }
+
+    .marquee-inner span {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      padding: 0 2.5rem;
+    }
+
+    .marquee-inner span.dot {
+      color: var(--white);
+      opacity: 0.3;
+      padding: 0;
+    }
+
+    /* ── SECTION BASE ── */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .section-body {
+      font-size: 1rem;
+      font-weight: 300;
+      color: #bbb;
+      line-height: 1.8;
+      max-width: 600px;
+    }
+
+    /* ── WHY NOW ── */
+    .why-now {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .why-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 3vw, 2rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.5;
+      color: var(--white);
+      border-left: 2px solid var(--teal);
+      padding-left: 2rem;
+    }
+
+    /* ── STANDARD SECTION ── */
+    .standard-section {
+      background: var(--off-black);
+      max-width: 100%;
+      padding: 6rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .standard-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .standard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .standard-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-top: 2px solid var(--teal);
+      padding: 2rem;
+      border-radius: 2px;
+      transition: border-color 0.3s, transform 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .standard-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(89,197,197,0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .standard-card:hover { transform: translateY(-3px); border-color: var(--teal); }
+    .standard-card:hover::before { opacity: 1; }
+
+    .card-number {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--teal-border);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .card-body {
+      font-size: 0.88rem;
+      font-weight: 300;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    /* ── WHO IT'S FOR ── */
+    .for-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .for-card {
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2.5rem;
+      border-radius: 2px;
+      position: relative;
+    }
+
+    .for-card.featured {
+      border-color: var(--teal);
+      background: var(--teal-dim);
+    }
+
+    .for-tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 1rem;
+    }
+
+    .for-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 1rem;
+    }
+
+    .for-card p {
+      font-size: 0.9rem;
+      color: #999;
+      line-height: 1.7;
+    }
+
+    /* ── PRICING ── */
+    .pricing-section {
+      background: var(--off-black);
+      max-width: 100%;
+      padding: 6rem 2rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .pricing-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+
+    .pricing-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 2.5rem 2rem;
+      border-radius: 2px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .pricing-card.featured {
+      border-color: var(--teal);
+      position: relative;
+      transform: scale(1.03);
+    }
+
+    .pricing-card.featured::after {
+      content: '💎 Most Popular';
+      position: absolute;
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--teal);
+      color: var(--black);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.3rem 1rem;
+      white-space: nowrap;
+    }
+
+    .pricing-card:hover { transform: translateY(-4px); }
+    .pricing-card.featured:hover { transform: scale(1.03) translateY(-4px); }
+
+    .pricing-tier {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .pricing-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem;
+      font-weight: 400;
+      margin-bottom: 0.5rem;
+    }
+
+    .pricing-req {
+      font-size: 0.78rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 300;
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .pricing-period {
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+
+    .pricing-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--teal-border);
+      margin: 0 auto 1.5rem;
+    }
+
+    .pricing-renewal {
+      font-size: 0.8rem;
+      color: #777;
+      background: rgba(89,197,197,0.08);
+      border: 1px solid var(--teal-border);
+      padding: 0.6rem 1rem;
+      border-radius: 2px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pricing-renewal strong { color: var(--teal); }
+
+    .pricing-apply {
+      display: block;
+      width: 100%;
+      padding: 0.85rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .pricing-apply:hover,
+    .pricing-card.featured .pricing-apply {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--black);
+    }
+
+    /* ── ACCOUNTABILITY ── */
+    .accountability-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 1rem;
+    }
+
+    .track-card {
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .track-header {
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .track-1 .track-header { background: rgba(89,197,197,0.1); border-bottom: 1px solid var(--teal-border); }
+    .track-2 .track-header { background: rgba(255,80,80,0.08); border-bottom: 1px solid rgba(255,80,80,0.2); }
+
+    .track-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .track-1 .track-dot { background: var(--teal); }
+    .track-2 .track-dot { background: #ff5050; }
+
+    .track-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .track-1 .track-label { color: var(--teal); }
+    .track-2 .track-label { color: #ff5050; }
+
+    .track-body {
+      padding: 1.5rem;
+    }
+
+    .track-body p {
+      font-size: 0.85rem;
+      color: #999;
+      line-height: 1.7;
+      margin-bottom: 0.75rem;
+    }
+
+    .track-body p:last-child { margin-bottom: 0; }
+
+    .anon-box {
+      background: var(--teal-dim);
+      border: 1px solid var(--teal-border);
+      border-radius: 2px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    .anon-box h4 {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .anon-box p {
+      font-size: 0.85rem;
+      color: #aaa;
+      line-height: 1.7;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 8rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(89,197,197,0.08), transparent 70%);
+    }
+
+    .cta-diamond {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      filter: drop-shadow(0 0 30px rgba(89,197,197,0.5));
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .cta-section h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem);
+      font-weight: 300;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .cta-section h2 em {
+      font-style: italic;
+      color: var(--teal);
+    }
+
+    .cta-section p {
+      font-size: 1rem;
+      color: #999;
+      max-width: 480px;
+      margin: 0 auto 3rem;
+      line-height: 1.7;
+      position: relative;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding: 2.5rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--teal); }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      color: var(--gray);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.75rem;
+      color: var(--gray);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--teal); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 20px rgba(89,197,197,0.4)); }
+      50% { transform: scale(1.05); filter: drop-shadow(0 0 40px rgba(89,197,197,0.7)); }
+    }
+
+    /* ── REVEAL ON SCROLL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .why-now, .for-grid, .accountability-wrap { grid-template-columns: 1fr; gap: 2rem; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .pricing-card.featured { transform: none; }
+      footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">GEMS<span>™</span></div>
+    <ul class="nav-links">
+      <li><a href="#standard">The Standard</a></li>
+      <li><a href="#who">Who It's For</a></li>
+      <li><a href="#pricing">Certification</a></li>
+      <li><a href="#accountability">Accountability</a></li>
+      <li><a href="#apply" class="nav-cta">Apply Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <p class="hero-eyebrow">Introducing the beauty & wellness industry standard</p>
+    <div class="hero-diamond">
+      <img src="badge.jpeg" alt="GEMS Certified Badge" style="width:180px; height:180px; object-fit:contain; filter: drop-shadow(0 0 30px rgba(89,197,197,0.5));" />
+    </div>
+    <h1>GEMS <em>Certified</em></h1>
+    <p class="hero-acronym">
+      <span>G</span>raded &nbsp;
+      <span>E</span>xcellence in &nbsp;
+      <span>M</span>odern &nbsp;
+      <span>S</span>ervices
+    </p>
+    <p class="hero-sub">
+      State board sets the minimum. We set the standard. A consumer protection credential for nail professionals who do it right — and can prove it.
+    </p>
+    <div class="hero-buttons">
+      <a href="#apply" class="btn-primary">Apply for Certification</a>
+      <a href="#standard" class="btn-secondary">View the Standard</a>
+    </div>
+    <div class="hero-scroll">
+      <span class="scroll-label">Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee-wrap">
+    <div class="marquee-inner">
+      <span>💎 Graded Excellence</span><span class="dot">·</span>
+      <span>💎 Consumer Protection</span><span class="dot">·</span>
+      <span>💎 Verified Licensure</span><span class="dot">·</span>
+      <span>💎 Advanced Training</span><span class="dot">·</span>
+      <span>💎 Product Integrity</span><span class="dot">·</span>
+      <span>💎 Sanitation Standards</span><span class="dot">·</span>
+      <span>💎 Client First</span><span class="dot">·</span>
+      <span>💎 Self-Governing Accountability</span><span class="dot">·</span>
+      <span>💎 Graded Excellence</span><span class="dot">·</span>
+      <span>💎 Consumer Protection</span><span class="dot">·</span>
+      <span>💎 Verified Licensure</span><span class="dot">·</span>
+      <span>💎 Advanced Training</span><span class="dot">·</span>
+      <span>💎 Product Integrity</span><span class="dot">·</span>
+      <span>💎 Sanitation Standards</span><span class="dot">·</span>
+      <span>💎 Client First</span><span class="dot">·</span>
+      <span>💎 Self-Governing Accountability</span><span class="dot">·</span>
+    </div>
+  </div>
+
+  <!-- WHY NOW -->
+  <section>
+    <div class="why-now reveal">
+      <div>
+        <p class="section-label">Why this exists</p>
+        <h2 class="section-title">The industry needed a <em>standard</em> state board doesn't provide</h2>
+        <p class="section-body">
+          State board inspections are reactive — they happen after a complaint or on a random cycle. Thousands of nail technicians do it right every single day: rigorous sanitation, quality products, advanced training, client-first practices. Until now, they had no way to prove it. A GEMS certification is the beauty & wellness industry governing itself — proactively, from the inside, with real accountability built in.
+        </p>
+      </div>
+      <div>
+        <p class="why-quote">"Finally, a way for the nail techs who do it right to prove it."</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STANDARD -->
+  <div class="standard-section" id="standard">
+    <div class="standard-inner">
+      <div class="reveal">
+        <p class="section-label">The GEMS 5-Point Standard</p>
+        <h2 class="section-title">What <em>Certified</em> actually means</h2>
+        <p class="section-body">Every certified salon meets all five categories — verified in person, not self-reported. This is the standard consumers deserve and professionals should be proud to meet.</p>
+      </div>
+      <div class="standard-grid">
+        <div class="standard-card reveal">
+          <div class="card-number">01</div>
+          <div class="card-title">Licensure & Compliance</div>
+          <div class="card-body">Owner and all practicing staff hold valid, current state licenses. No active violations or suspensions. Business and salon permits verified and current.</div>
+        </div>
+        <div class="standard-card reveal">
+          <div class="card-number">02</div>
+          <div class="card-title">Sanitation & Safety</div>
+          <div class="card-body">Documented protocols between every client. EPA registered disinfectants. Proper ventilation. OSHA compliant chemical storage. Safety data sheets on file for all products.</div>
+        </div>
+        <div class="standard-card reveal">
+          <div class="card-number">03</div>
+          <div class="card-title">Product Integrity</div>
+          <div class="card-body">All products professionally labeled with full ingredients. No counterfeit, unlabeled, or unregulated products. Zero tolerance for MMA. Products used as intended by manufacturer.</div>
+        </div>
+        <div class="standard-card reveal">
+          <div class="card-number">04</div>
+          <div class="card-title">Advanced Training</div>
+          <div class="card-body">Owner or staff holds a current GemPro certification. Allergy and sensitivity screening is standard practice. Minimum one advanced training completed annually.</div>
+        </div>
+        <div class="standard-card reveal">
+          <div class="card-number">05</div>
+          <div class="card-title">Client Experience</div>
+          <div class="card-body">Written service menu with clear pricing. Informed consent for chemical services. Client records maintained. A formal complaint resolution process. No predatory upselling.</div>
+        </div>
+        <div class="standard-card reveal" style="border-top-color: #ff5050; display:flex; align-items:center; justify-content:center; text-align:center;">
+          <div>
+            <div style="font-size:2rem; margin-bottom:1rem;">🚫</div>
+            <div class="card-title" style="color: #ff5050;">Zero Tolerance</div>
+            <div class="card-body">Unlicensed staff. Active violations. Counterfeit or MMA products. Fraud or client harm. Any of these = immediate revocation. No exceptions.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO IT'S FOR -->
+  <section id="who">
+    <div class="reveal">
+      <p class="section-label">Who it's for</p>
+      <h2 class="section-title">Built for <em>professionals</em> who are ready to be recognized</h2>
+    </div>
+    <div class="for-grid reveal">
+      <div class="for-card featured">
+        <div class="for-tag">💎 For Professionals</div>
+        <h3>The Nail Tech Who Does It Right</h3>
+        <p>You invest in your education. You sanitize properly. You use quality products. You care about your clients beyond the service. GEMS gives you a credential that says so — publicly, verifiably, credibly.</p>
+      </div>
+      <div class="for-card">
+        <div class="for-tag">For Consumers</div>
+        <h3>The Client Who Wants to Know</h3>
+        <p>Before you book, before you sit down, before you trust someone with your health — the GEMS badge tells you this salon has been verified against a real standard. Not a paid listing. Not a self-report. A credential with teeth.</p>
+      </div>
+      <div class="for-card">
+        <div class="for-tag">For New Salons</div>
+        <h3>Establish Yourself From Day One</h3>
+        <p>In a competitive market, GEMS certification separates you from ordinary salons immediately. It tells clients you didn't just meet the minimum — you chose to go further before anyone asked you to.</p>
+      </div>
+      <div class="for-card">
+        <div class="for-tag">For Established Salons</div>
+        <h3>Prove What You Already Know</h3>
+        <p>You've been doing this right for years. The credential makes that visible. The annual renewal keeps you accountable and gives your clients a reason to stay loyal and refer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <div class="pricing-section" id="pricing">
+    <div class="pricing-inner">
+      <div class="reveal">
+        <p class="section-label">Certification Tiers</p>
+        <h2 class="section-title">Choose your <em>level</em></h2>
+        <p class="section-body">All tiers include in-person verification, the GEMS Certified badge, digital assets, and directory listing. Annual renewal keeps your badge active and your standard current.</p>
+      </div>
+      <div class="pricing-grid reveal">
+        <div class="pricing-card">
+          <div class="pricing-tier">Solo / Booth</div>
+          <div class="pricing-title">Individual</div>
+          <div class="pricing-req">Owner certified</div>
+          <div class="pricing-price">$400</div>
+          <div class="pricing-period">one-time certification fee</div>
+          <div class="pricing-divider"></div>
+          <div class="pricing-renewal">Annual renewal <strong>$99/yr</strong></div>
+          <a href="#apply" class="pricing-apply">Apply Now</a>
+        </div>
+        <div class="pricing-card featured">
+          <div class="pricing-tier">Small Salon</div>
+          <div class="pricing-title">Team</div>
+          <div class="pricing-req">Owner + 1 staff minimum</div>
+          <div class="pricing-price">$650</div>
+          <div class="pricing-period">one-time certification fee</div>
+          <div class="pricing-divider"></div>
+          <div class="pricing-renewal">Annual renewal <strong>$129/yr</strong></div>
+          <a href="#apply" class="pricing-apply">Apply Now</a>
+        </div>
+        <div class="pricing-card">
+          <div class="pricing-tier">Full Salon</div>
+          <div class="pricing-title">Studio</div>
+          <div class="pricing-req">Owner + 2 staff minimum</div>
+          <div class="pricing-price">$900</div>
+          <div class="pricing-period">one-time certification fee</div>
+          <div class="pricing-divider"></div>
+          <div class="pricing-renewal">Annual renewal <strong>$149/yr</strong></div>
+          <a href="#apply" class="pricing-apply">Apply Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCOUNTABILITY -->
+  <section id="accountability">
+    <div class="accountability-wrap reveal">
+      <div>
+        <p class="section-label">Incident Reporting</p>
+        <h2 class="section-title">A standard backed by <em>consequence</em></h2>
+        <p class="section-body" style="margin-bottom: 2rem;">
+          The annual renewal isn't just revenue — it's the accountability loop that keeps the standard from being a one-time thing. Every year a certified salon renews, they're asking themselves: are we still doing this right?
+        </p>
+        <div class="anon-box">
+          <h4>💎 Anonymous Reporting Available</h4>
+          <p>Clients often hesitate to complain publicly because of ongoing relationships with their tech. Anonymous reporting removes that barrier and makes the system actually usable by the people it protects.</p>
+        </div>
+      </div>
+      <div>
+        <div class="track-card track-1">
+          <div class="track-header">
+            <div class="track-dot"></div>
+            <div class="track-label">Track 1 — Service Complaint</div>
+          </div>
+          <div class="track-body">
+            <p>For service dissatisfaction, pricing disputes, minor concerns. Report routes to the salon first with a 72-hour response window.</p>
+            <p>Resolved → documented and closed, no badge impact. Unresolved → escalates to GEMS review. Two unresolved in 12 months = formal warning. Three = decertification review.</p>
+          </div>
+        </div>
+        <div class="track-card track-2">
+          <div class="track-header">
+            <div class="track-dot"></div>
+            <div class="track-label">Track 2 — Safety Incident</div>
+          </div>
+          <div class="track-body">
+            <p>For injury, allergic reaction, unlicensed staff, counterfeit products, or MMA use. Report goes directly to GEMS — salon is not notified first.</p>
+            <p>Badge suspended immediately pending investigation. Salon has 7 days to respond. Severe incidents reported to state board. Revocation is permanent.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="cta-section" id="apply">
+    <div class="cta-bg"></div>
+    <div class="cta-diamond">
+      <img src="badge.jpeg" alt="GEMS Certified Badge" style="width:160px; height:160px; object-fit:contain; filter: drop-shadow(0 0 40px rgba(89,197,197,0.6));" />
+    </div>
+    <h2>Let your <em>brilliance</em> be seen.</h2>
+    <p>Applications are currently open for local market pilot certification. Spots are limited — we verify every salon personally.</p>
+    <div style="position:relative; display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <a href="mailto:apply@gemscertified.com" class="btn-primary">Start Your Application</a>
+      <a href="#standard" class="btn-secondary">Review the Standard First</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">GEMS<span>™</span> Certified</div>
+    <p class="footer-copy">© 2026 GEMS Certified™ · Graded Excellence in Modern Standards</p>
+    <ul class="footer-links">
+      <li><a href="#standard">The Standard</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
